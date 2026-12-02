@@ -10,3 +10,21 @@ __pycache__/
 input.txt
 env/
 venv/
+
+# Generated arithmetic datasets
+data/addition/
+
+# Virtual environment
+.venv/
+
+# Experiment outputs
+out*/
+checkpoints/
+wandb/
+
+# Model weights
+*.pt
+*.pth
+
+# macOS
+.DS_Store
