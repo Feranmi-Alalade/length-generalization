@@ -76,6 +76,7 @@ def main():
     parser.add_argument('--data', default='data/addition/train.txt')
     parser.add_argument('--out-dir', required=True)
     parser.add_argument('--seed', type=int, default=42)
+    parser.add_argument('--position-mode', choices=['fixed', 'shifted'], default='fixed')
     parser.add_argument('--device', default='cuda', choices=['cuda', 'cpu', 'mps'])
     parser.add_argument('--batch-size', type=int, default=128)
     parser.add_argument('--max-steps', type=int, default=5000)
@@ -104,6 +105,9 @@ def main():
 
     # Separate RNG for data shuffling, so later model changes need not change batch order.
     generator = torch.Generator().manual_seed(args.seed)
+    # Independent CPU RNG: position sampling never alters the data shuffle.
+    offset_generator = torch.Generator().manual_seed(args.seed + 100_000)
+    max_offset = 32
     dataset = AdditionDataset(args.data)
     train, val = split_dataset(dataset, args.val_fraction, seed=0)
     if len(train) < args.batch_size:
@@ -130,10 +134,11 @@ def main():
                     parameters=n_params, torch_version=str(torch.__version__),
                     precision='float32', optimizer='AdamW', betas=[0.9, 0.95],
                     hardware=torch.cuda.get_device_name(device) if device.type == 'cuda' else device.type,
-                    checkpoint_selection='fixed final step')
+                    checkpoint_selection='fixed final step',
+                    max_position_offset=max_offset if args.position_mode == 'shifted' else 0)
     (out / 'run_config.json').write_text(json.dumps(metadata, indent=2))
     print(f'Train: {len(train):,} | Validation: {len(val):,} | Parameters: {n_params:,}', flush=True)
-    print(f'Device: {metadata["hardware"]} | Seed: {args.seed}', flush=True)
+    print(f'Device: {metadata["hardware"]} | Seed: {args.seed} | Positions: {args.position_mode}', flush=True)
     model.train()
     iterator = iter(train_loader)
     window_loss, window_tokens, clipped_steps = 0.0, 0, 0
@@ -157,7 +162,16 @@ def main():
             for group in optimizer.param_groups:
                 group['lr'] = lr
             optimizer.zero_grad(set_to_none=True)
-            _, loss = model(x, y)
+            # Same position-ID shape and lookup in both experimental conditions.
+            b, t = x.shape
+            if args.position_mode == 'shifted':
+                if t + max_offset > model_config.block_size:
+                    raise ValueError('Shifted position IDs would exceed the embedding table.')
+                offsets = torch.randint(0, max_offset + 1, (b, 1), generator=offset_generator)
+            else:
+                offsets = torch.zeros((b, 1), dtype=torch.long)
+            position_ids = torch.arange(t, device=device)[None, :] + offsets.to(device)
+            _, loss = model(x, y, position_ids=position_ids)
             loss_value = float(loss.detach())
             if not math.isfinite(loss_value):
                 raise FloatingPointError(f'Non-finite training loss at step {step}')
@@ -185,10 +199,10 @@ def main():
                 print(message + f' | lr {lr:.2e} | elapsed {elapsed:.1f}s', flush=True)
                 window_loss, window_tokens = 0.0, 0
     torch.save(dict(model=model.state_dict(), model_config=asdict(model_config),
-                    seed=args.seed, step=args.max_steps), out / 'checkpoint.pt')
+                    seed=args.seed, step=args.max_steps, position_mode=args.position_mode), out / 'checkpoint.pt')
     synchronize(device)
     seconds = time.perf_counter() - start_time
-    summary = dict(parameters=n_params, steps=args.max_steps, examples_seen=examples_seen,
+    summary = dict(parameters=n_params, steps=args.max_steps, position_mode=args.position_mode, examples_seen=examples_seen,
                    target_tokens_seen=target_tokens_seen, clipped_steps=clipped_steps,
                    elapsed_seconds=seconds, gpu_hours=seconds / 3600 if device.type == 'cuda' else None,
                    timing='wall clock: model initialization, training, validation and checkpoint; excludes data setup and official test evaluation')
