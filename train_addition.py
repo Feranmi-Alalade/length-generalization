@@ -1,7 +1,5 @@
 """Train a randomly initialized nanoGPT on independent addition examples.
 
-Place in the nanoGPT root beside model.py and addition_dataset.py.
-Uses only the supplied training file; official test files are never opened.
 """
 import argparse
 import csv
