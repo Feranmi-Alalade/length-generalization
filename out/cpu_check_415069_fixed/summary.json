@@ -1,0 +1,11 @@
+{
+  "parameters": 797568,
+  "steps": 3,
+  "position_mode": "fixed",
+  "examples_seen": 384,
+  "target_tokens_seen": 1860,
+  "clipped_steps": 3,
+  "elapsed_seconds": 9.915848212316632,
+  "gpu_hours": null,
+  "timing": "wall clock: model initialization, training, validation and checkpoint; excludes data setup and official test evaluation"
+}

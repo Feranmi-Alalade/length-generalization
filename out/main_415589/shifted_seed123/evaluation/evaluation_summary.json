@@ -1,0 +1,21 @@
+{
+  "seed": 123,
+  "step": 5000,
+  "checkpoint": "out/main_415589/shifted_seed123/checkpoint.pt",
+  "parameters": 797568,
+  "decoding": "greedy",
+  "require_eos": true,
+  "max_new_tokens": 12,
+  "device": "cuda",
+  "hardware": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+  "elapsed_seconds": 0.3205802859738469,
+  "gpu_hours": 8.90500794371797e-05,
+  "ID": {
+    "macro_accuracy": 0.9890000000000001,
+    "micro_accuracy": 0.9865853658536585
+  },
+  "OOD": {
+    "macro_accuracy": 0.11699999999999999,
+    "micro_accuracy": 0.117
+  }
+}

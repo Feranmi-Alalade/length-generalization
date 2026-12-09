@@ -1,0 +1,42 @@
+{
+  "args": {
+    "data": "data/addition/train.txt",
+    "out_dir": "out/main_415589/shifted_seed2024",
+    "seed": 2024,
+    "position_mode": "shifted",
+    "device": "cuda",
+    "batch_size": 128,
+    "max_steps": 5000,
+    "warmup_steps": 200,
+    "lr": 0.001,
+    "min_lr": 0.0001,
+    "weight_decay": 0.01,
+    "grad_clip": 1.0,
+    "log_every": 100,
+    "eval_every": 500,
+    "val_fraction": 0.05
+  },
+  "model_config": {
+    "block_size": 64,
+    "vocab_size": 14,
+    "n_layer": 4,
+    "n_head": 4,
+    "n_embd": 128,
+    "dropout": 0.0,
+    "bias": false
+  },
+  "train_examples": 47500,
+  "val_examples": 2500,
+  "split_seed": 0,
+  "parameters": 797568,
+  "torch_version": "2.15.0+cu132",
+  "precision": "float32",
+  "optimizer": "AdamW",
+  "betas": [
+    0.9,
+    0.95
+  ],
+  "hardware": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+  "checkpoint_selection": "fixed final step",
+  "max_position_offset": 32
+}

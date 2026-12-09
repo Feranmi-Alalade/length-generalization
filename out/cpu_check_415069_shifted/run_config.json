@@ -1,0 +1,42 @@
+{
+  "args": {
+    "data": "data/addition/train.txt",
+    "out_dir": "out/cpu_check_415069_shifted",
+    "seed": 42,
+    "position_mode": "shifted",
+    "device": "cpu",
+    "batch_size": 128,
+    "max_steps": 3,
+    "warmup_steps": 1,
+    "lr": 0.001,
+    "min_lr": 0.0001,
+    "weight_decay": 0.01,
+    "grad_clip": 1.0,
+    "log_every": 1,
+    "eval_every": 3,
+    "val_fraction": 0.05
+  },
+  "model_config": {
+    "block_size": 64,
+    "vocab_size": 14,
+    "n_layer": 4,
+    "n_head": 4,
+    "n_embd": 128,
+    "dropout": 0.0,
+    "bias": false
+  },
+  "train_examples": 47500,
+  "val_examples": 2500,
+  "split_seed": 0,
+  "parameters": 797568,
+  "torch_version": "2.15.0+cu132",
+  "precision": "float32",
+  "optimizer": "AdamW",
+  "betas": [
+    0.9,
+    0.95
+  ],
+  "hardware": "cpu",
+  "checkpoint_selection": "fixed final step",
+  "max_position_offset": 32
+}
