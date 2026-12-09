@@ -185,11 +185,13 @@ before submission.
 
 ## Experiment Outputs
 
-Each experimental run generates the following files:
+The original experimental results for all six runs are
+available in `results/main_415589/`.
+
+Each run contains the following files:
 
 ```text
-out/reproduction/<mode>_seed<seed>/
-├── checkpoint.pt
+results/main_415589/<mode>_seed<seed>/
 ├── run_config.json
 ├── metrics.csv
 ├── summary.json
@@ -201,7 +203,6 @@ out/reproduction/<mode>_seed<seed>/
 
 | Output | Description |
 |---|---|
-| `checkpoint.pt` | Final trained model |
 | `run_config.json` | Experimental configuration |
 | `metrics.csv` | Training and validation metrics |
 | `summary.json` | Training summary and runtime |
@@ -209,8 +210,15 @@ out/reproduction/<mode>_seed<seed>/
 | `accuracy_by_length.csv` | Exact-match accuracy and missing EOS counts |
 | `evaluation_summary.json` | ID and OOD evaluation summaries |
 
-The original experimental results for all six runs are
-available in `results/main_415589/` and `addition_main_415589_combined.out`.
+The combined execution logs are available in
+`addition_main_415589_combined.out`.
+
+Reproducing the experiments generates new outputs in
+`out/reproduction/`, including the trained model checkpoints
+(`checkpoint.pt`).
+
+Model checkpoints are not included in the repository but can
+be recreated using the provided reproduction commands.
 
 
 
