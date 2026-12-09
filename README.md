@@ -24,6 +24,7 @@ length-generalization/
 ├── check_gpu.sh
 ├── position_offsets.patch
 ├── addition_main_415589_combined.out
+├── requirements.txt
 ├── config/
 │   └── addition.py
 ├── data/
@@ -31,6 +32,14 @@ length-generalization/
 │       ├── train.txt
 │       ├── test_id.txt
 │       └── test_ood.txt
+├── results/
+│   └── main_415589/
+│       ├── fixed_seed42/
+│       ├── fixed_seed123/
+│       ├── fixed_seed2024/
+│       ├── shifted_seed42/
+│       ├── shifted_seed123/
+│       └── shifted_seed2024/
 ├── LICENSE
 └── README.md
 ```
@@ -49,7 +58,9 @@ Other files inherited from nanoGPT are retained.
 | `main_experiments.sh` | SLURM script for all six experiments |
 | `check_gpu.sh` | GPU compatibility check |
 | `position_offsets.patch` | Record of positional offset modifications |
-| `addition_main_415589_combined.out` | Original experimental logs |
+| `requirements.txt` | Python dependency for the arithmetic experiments |
+| `results/main_415589/` | Original metrics, configurations and predictions from all six runs |
+| `addition_main_415589_combined.out` | Combined SLURM execution logs for all six experimental runs, including hardware specifications, training progress, validation losses, evaluation results, runtime and reproducibility information |
 
 ## Installation
 
@@ -68,12 +79,16 @@ source .venv/bin/activate
 python -m pip install --upgrade pip
 ```
 
-Install PyTorch with CUDA support appropriate for your GPU:
+Install the required dependency:
+
+```bash
+pip install -r requirements.txt
+```
+
+If necessary, install a CUDA-enabled PyTorch build appropriate
+for your GPU using the official installation instructions:
 
 https://pytorch.org/get-started/locally/
-
-The addition training and evaluation scripts require PyTorch
-and Python's standard library.
 
 The original experiments used:
 
@@ -194,8 +209,8 @@ out/reproduction/<mode>_seed<seed>/
 | `accuracy_by_length.csv` | Exact-match accuracy and missing EOS counts |
 | `evaluation_summary.json` | ID and OOD evaluation summaries |
 
-The original experimental logs for all six runs are available
-in `addition_main_415589_combined.out`.
+The original experimental results for all six runs are
+available in `results/main_415589/` and `addition_main_415589_combined.out`.
 
 
 
