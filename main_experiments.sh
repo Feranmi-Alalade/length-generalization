@@ -13,7 +13,6 @@
 #SBATCH --error=addition_main_%A_%a.err
 
 # Six fixed-budget runs, one GPU allocation at a time.
-# Submit after the GPU check passes. Do not tune on official test results.
 set -euo pipefail
 cd "$HOME/nanoGPT"
 source .venv/bin/activate
@@ -83,7 +82,7 @@ python -u evaluate_addition.py \
     --device cuda \
     --batch-size 128
 
-# Confirm completeness and expected experiment configuration.
+
 python -u - "$run_dir" "$mode" "$seed" <<'PY'
 import csv
 import json
