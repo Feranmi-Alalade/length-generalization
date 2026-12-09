@@ -1,6 +1,4 @@
 """Greedy, EOS-terminated exact-match evaluation on the official addition tests.
-
-Place beside nanoGPT model.py and addition_dataset.py. No training or tuning.
 """
 import argparse
 import csv
